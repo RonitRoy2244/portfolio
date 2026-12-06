@@ -24,7 +24,7 @@ function ProjectTabs({ projectId, tabs, activeTab, onChange }) {
     <div
       role="tablist"
       aria-label={`${projectId} architecture sections`}
-      className="flex items-center gap-6 overflow-x-auto border-b border-[var(--border)] px-6 sm:px-8"
+      className="flex items-center gap-6 overflow-x-auto overflow-y-hidden border-b border-[var(--border)] px-6 sm:px-8"
     >
       {tabs.map((tab, idx) => {
         const isSelected = activeTab === tab.id;
