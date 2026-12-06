@@ -1,170 +1,149 @@
 import React, { useState } from 'react';
-import { 
-  ArrowUpRight, 
-  Mail, 
-  MapPin, 
-  Copy, 
-  Check, 
-  FileText
-} from 'lucide-react';
+import { ArrowUpRight, Check, Copy, FileText, Mail, MapPin, Phone } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import { personalInfo } from '../data/portfolioData';
 
-export default function Hero({ darkMode, openResumeModal }) {
-  const [copiedEmail, setCopiedEmail] = useState(false);
+export default function Hero({ openResumeModal }) {
+  const [copiedField, setCopiedField] = useState('');
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(personalInfo.email);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
+  const handleCopy = (value, field) => {
+    navigator.clipboard.writeText(value);
+    setCopiedField(field);
+    setTimeout(() => setCopiedField(''), 2200);
   };
 
   return (
-    <section id="hero" className="pt-32 pb-16 sm:pt-40 sm:pb-24">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8">
-        
-        {/* Availability & Location Subtitle */}
-        <div className="flex flex-wrap items-center gap-3 text-xs mb-6">
-          <span className={`inline-flex items-center gap-1.5 font-medium ${
-            darkMode ? 'text-emerald-400' : 'text-emerald-700'
-          }`}>
-            <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-            {personalInfo.status}
+    <section id="top" className="relative overflow-hidden border-b border-[var(--border)]">
+      {/* Subtle Architectural Blueprint Grid */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 blueprint-grid opacity-35 [mask-image:linear-gradient(to_bottom,#000_0%,transparent_85%)]"
+      />
+
+      <div className="relative max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-16 sm:pt-20 sm:pb-24 reveal-ready">
+        {/* Status & Metadata Bar */}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono-spec text-[var(--text-muted)] mb-8">
+          <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)]">
+            <span className="w-2 h-2 rounded-full bg-[var(--success)]" aria-hidden="true" />
+            <span>{personalInfo.status}</span>
           </span>
-          <span className={darkMode ? 'text-zinc-600' : 'text-zinc-300'}>•</span>
-          <span className={`inline-flex items-center gap-1 font-mono ${
-            darkMode ? 'text-zinc-400' : 'text-zinc-600'
-          }`}>
-            <MapPin className="w-3.5 h-3.5 text-zinc-500" />
-            {personalInfo.location}
+          <span className="inline-flex items-center gap-1.5">
+            <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>{personalInfo.location}</span>
           </span>
+          <span>{personalInfo.tagline}</span>
         </div>
 
-        {/* Headline */}
-        <div className="max-w-3xl">
-          <h1 className={`text-3xl sm:text-5xl font-bold tracking-tight leading-[1.15] ${
-            darkMode ? 'text-zinc-100' : 'text-zinc-900'
-          }`}>
-            Full Stack Java Developer crafting robust Spring Boot backends and responsive React applications.
+        {/* Main Editorial Heading */}
+        <div className="max-w-4xl">
+          <h1
+            id="main-content"
+            tabIndex={-1}
+            className="text-[clamp(2.25rem,1.4rem+3.4vw,4.25rem)] font-bold tracking-tight leading-[1.08] text-[var(--text-primary)] [text-wrap:balance]"
+          >
+            {personalInfo.role} building{' '}
+            <span className="font-display italic font-normal text-[var(--accent)]">
+              secure REST APIs
+            </span>{' '}
+            and responsive web systems.
           </h1>
 
-          {/* Authentic Summary from Resume */}
-          <p className={`mt-6 text-base sm:text-lg leading-relaxed ${
-            darkMode ? 'text-zinc-300' : 'text-zinc-700'
-          }`}>
-            Hi, I'm <strong className={darkMode ? 'text-zinc-100' : 'text-zinc-900'}>{personalInfo.name}</strong>. {personalInfo.summary}
+          {/* Verbatim Professional Summary */}
+          <p className="mt-6 max-w-[68ch] text-base sm:text-lg leading-relaxed text-[var(--text-muted)] [text-wrap:pretty]">
+            {personalInfo.summary}
           </p>
-
-          {/* Quick Context Highlights */}
-          <div className="mt-8 pt-8 border-t border-zinc-200 dark:border-zinc-800/80 grid grid-cols-2 sm:grid-cols-4 gap-6 text-xs">
-            <div>
-              <span className="text-zinc-500 block mb-1">Current Role</span>
-              <span className={`font-semibold ${darkMode ? 'text-zinc-200' : 'text-zinc-800'}`}>
-                Web Developer
-              </span>
-              <span className="text-zinc-400 block text-[11px]">Groveus Informatics</span>
-            </div>
-
-            <div>
-              <span className="text-zinc-500 block mb-1">Core Stack</span>
-              <span className={`font-semibold ${darkMode ? 'text-zinc-200' : 'text-zinc-800'}`}>
-                Java · Spring Boot
-              </span>
-              <span className="text-zinc-400 block text-[11px]">React.js · MySQL</span>
-            </div>
-
-            <div>
-              <span className="text-zinc-500 block mb-1">Client Satisfaction</span>
-              <span className={`font-semibold text-amber-500`}>
-                100% Client Rating
-              </span>
-              <span className="text-zinc-400 block text-[11px]">Groveus Web Delivery</span>
-            </div>
-
-            <div>
-              <span className="text-zinc-500 block mb-1">Academic Background</span>
-              <span className={`font-semibold ${darkMode ? 'text-zinc-200' : 'text-zinc-800'}`}>
-                B.Tech in CSE
-              </span>
-              <span className="text-zinc-400 block text-[11px]">Techno India (7.8 GPA)</span>
-            </div>
-          </div>
-
-          {/* Action Links */}
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href={`mailto:${personalInfo.email}`}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-medium border transition-colors ${
-                darkMode 
-                  ? 'bg-zinc-100 hover:bg-white text-zinc-950 border-transparent font-semibold' 
-                  : 'bg-zinc-900 hover:bg-zinc-800 text-white border-transparent font-semibold'
-              }`}
-            >
-              <Mail className="w-3.5 h-3.5" />
-              <span>Get in Touch</span>
-            </a>
-
-            <button
-              type="button"
-              onClick={handleCopyEmail}
-              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-mono border transition-colors cursor-pointer ${
-                copiedEmail
-                  ? 'bg-emerald-950/40 border-emerald-500/50 text-emerald-400'
-                  : darkMode 
-                    ? 'bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border-zinc-800' 
-                    : 'bg-white hover:bg-zinc-50 text-zinc-700 border-zinc-300'
-              }`}
-            >
-              {copiedEmail ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-zinc-400" />}
-              <span>{copiedEmail ? "Copied" : personalInfo.email}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={openResumeModal}
-              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-medium border transition-colors cursor-pointer ${
-                darkMode 
-                  ? 'bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border-zinc-800' 
-                  : 'bg-white hover:bg-zinc-50 text-zinc-700 border-zinc-300'
-              }`}
-            >
-              <FileText className="w-3.5 h-3.5 text-zinc-400" />
-              <span>Resume</span>
-            </button>
-
-            <a
-              href={personalInfo.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-mono border transition-colors ${
-                darkMode 
-                  ? 'bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border-zinc-800' 
-                  : 'bg-white hover:bg-zinc-50 text-zinc-700 border-zinc-300'
-              }`}
-            >
-              <GithubIcon className="w-3.5 h-3.5 text-zinc-400" />
-              <span>GitHub</span>
-              <ArrowUpRight className="w-3 h-3 text-zinc-500" />
-            </a>
-
-            <a
-              href={personalInfo.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-mono border transition-colors ${
-                darkMode 
-                  ? 'bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border-zinc-800' 
-                  : 'bg-white hover:bg-zinc-50 text-zinc-700 border-zinc-300'
-              }`}
-            >
-              <LinkedinIcon className="w-3.5 h-3.5 text-zinc-400" />
-              <span>LinkedIn</span>
-              <ArrowUpRight className="w-3 h-3 text-zinc-500" />
-            </a>
-          </div>
-
         </div>
 
+        {/* Direct Action Row */}
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[40px] rounded-md text-xs font-semibold bg-[var(--accent)] text-[var(--accent-ink)] hover:opacity-90 transition-opacity"
+          >
+            <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Get in Touch</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={openResumeModal}
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[40px] rounded-md text-xs font-semibold border border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--accent)] transition-colors cursor-pointer"
+          >
+            <FileText className="w-3.5 h-3.5 text-[var(--accent)]" aria-hidden="true" />
+            <span>View Full Resume</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleCopy(personalInfo.email, 'email')}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[40px] rounded-md text-xs font-mono-spec border border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--accent)] transition-colors cursor-pointer"
+          >
+            {copiedField === 'email' ? (
+              <Check className="w-3.5 h-3.5 text-[var(--success)]" aria-hidden="true" />
+            ) : (
+              <Copy className="w-3.5 h-3.5 text-[var(--text-muted)]" aria-hidden="true" />
+            )}
+            <span>{copiedField === 'email' ? 'Copied email' : personalInfo.email}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleCopy(personalInfo.phone, 'phone')}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[40px] rounded-md text-xs font-mono-spec border border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--accent)] transition-colors cursor-pointer"
+          >
+            {copiedField === 'phone' ? (
+              <Check className="w-3.5 h-3.5 text-[var(--success)]" aria-hidden="true" />
+            ) : (
+              <Phone className="w-3.5 h-3.5 text-[var(--text-muted)]" aria-hidden="true" />
+            )}
+            <span>{copiedField === 'phone' ? 'Copied phone' : personalInfo.phone}</span>
+          </button>
+
+          <a
+            href={personalInfo.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[40px] rounded-md text-xs font-mono-spec border border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--accent)] transition-colors"
+          >
+            <GithubIcon className="w-3.5 h-3.5" />
+            <span>GitHub</span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-[var(--text-muted)]" aria-hidden="true" />
+          </a>
+
+          <a
+            href={personalInfo.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[40px] rounded-md text-xs font-mono-spec border border-[var(--border)] bg-[var(--surface)] text-[var(--text-primary)] hover:border-[var(--accent)] transition-colors"
+          >
+            <LinkedinIcon className="w-3.5 h-3.5 text-[var(--accent)]" />
+            <span>LinkedIn</span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-[var(--text-muted)]" aria-hidden="true" />
+          </a>
+        </div>
+
+        {/* Live Status Announcement for Copy Action */}
+        <div role="status" aria-live="polite" className="visually-hidden">
+          {copiedField === 'email' && `Copied email address ${personalInfo.email} to clipboard.`}
+          {copiedField === 'phone' && `Copied phone number ${personalInfo.phone} to clipboard.`}
+        </div>
+
+        {/* 4-Column Architectural Index Ledger */}
+        <dl className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[var(--border)] bg-[var(--surface)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--border)] rounded-lg overflow-hidden">
+          {personalInfo.indexMetrics.map((metric) => (
+            <div key={metric.key} className="p-5 sm:p-6">
+              <dt className="font-mono-spec text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                {metric.key}
+              </dt>
+              <dd className="mt-2 text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+                {metric.value}
+              </dd>
+              <dd className="mt-1 text-xs text-[var(--text-muted)]">
+                {metric.sub}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

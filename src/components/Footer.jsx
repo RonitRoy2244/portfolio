@@ -3,18 +3,21 @@ import { ArrowUp } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import { personalInfo } from '../data/portfolioData';
 
-export default function Footer({ darkMode }) {
+const CURRENT_YEAR = new Date().getFullYear();
+
+export default function Footer() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer className="py-12 border-t border-zinc-200 dark:border-zinc-800/80 text-xs font-mono text-zinc-500">
+    <footer className="no-print border-t border-[var(--border)] py-10 text-xs font-mono-spec text-[var(--text-muted)]">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-        
         <div>
-          <span>© {new Date().getFullYear()} {personalInfo.name}</span>
-          <span className="mx-2">•</span>
+          <span>© {CURRENT_YEAR} {personalInfo.name}</span>
+          <span className="mx-2">·</span>
+          <span>{personalInfo.role}</span>
+          <span className="mx-2">·</span>
           <span>{personalInfo.location}</span>
         </div>
 
@@ -23,32 +26,33 @@ export default function Footer({ darkMode }) {
             href={personalInfo.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-zinc-300 transition-colors"
-            aria-label="GitHub"
+            className="hover:text-[var(--text-primary)] transition-colors inline-flex items-center gap-1.5 py-1"
+            aria-label="GitHub profile"
           >
             <GithubIcon className="w-4 h-4" />
+            <span>GitHub</span>
           </a>
 
           <a
             href={personalInfo.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-zinc-300 transition-colors"
-            aria-label="LinkedIn"
+            className="hover:text-[var(--text-primary)] transition-colors inline-flex items-center gap-1.5 py-1"
+            aria-label="LinkedIn profile"
           >
             <LinkedinIcon className="w-4 h-4" />
+            <span>LinkedIn</span>
           </a>
 
           <button
+            type="button"
             onClick={scrollToTop}
-            title="Back to Top"
-            className="hover:text-zinc-300 transition-colors flex items-center gap-1 cursor-pointer"
+            className="hover:text-[var(--text-primary)] transition-colors inline-flex items-center gap-1 py-1 cursor-pointer"
           >
             <span>Top</span>
-            <ArrowUp className="w-3 h-3" />
+            <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
         </div>
-
       </div>
     </footer>
   );
