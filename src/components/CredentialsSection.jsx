@@ -1,77 +1,64 @@
 import React from 'react';
-import { Award, GraduationCap } from 'lucide-react';
 import { educationData, certificationsData } from '../data/portfolioData';
 
 export default function CredentialsSection() {
   return (
-    <section id="credentials" className="py-16 sm:py-20 border-b border-[var(--border)]">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8">
-        <div className="mb-10">
-          <p className="font-mono-spec text-xs uppercase tracking-widest text-[var(--accent)] mb-2">
-            Education &amp; Certifications
-          </p>
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
-            Academic foundation &amp; verified training.
-          </h2>
-        </div>
+    <section id="credentials" className="py-16 sm:py-20 border-b border-[var(--rule)]">
+      <div className="max-w-5xl mx-auto px-6 sm:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
+          <div className="md:col-span-3">
+            <h2 className="text-xs font-mono-label font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+              Education
+            </h2>
+          </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Education */}
-          <div className="lg:col-span-7 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
-            <div className="flex items-center gap-2.5 pb-4 mb-6 border-b border-[var(--border)]">
-              <GraduationCap className="w-4 h-4 text-[var(--accent)]" aria-hidden="true" />
-              <h3 className="font-mono-spec text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
-                Academic History
-              </h3>
-            </div>
-
-            <div className="divide-y divide-[var(--border)]">
+          <div className="md:col-span-9 space-y-12">
+            {/* Academic Degrees */}
+            <div className="divide-y divide-[var(--rule)] border-t border-b border-[var(--rule)]">
               {educationData.map((edu) => (
-                <div key={edu.degree} className="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                <div
+                  key={edu.degree}
+                  className="py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5"
+                >
                   <div>
-                    <div className="text-sm sm:text-base font-bold text-[var(--text-primary)]">
+                    <h3 className="text-sm sm:text-base font-semibold text-[var(--ink)]">
                       {edu.degree}
-                    </div>
-                    <div className="text-xs sm:text-sm text-[var(--text-muted)] mt-0.5">
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[var(--ink-muted)]">
                       {edu.institution}
-                    </div>
+                    </p>
                   </div>
-                  <div className="sm:text-right shrink-0 font-mono-spec text-xs">
-                    <div className="font-semibold text-[var(--accent)]">{edu.score}</div>
-                    <div className="text-[var(--text-muted)]">{edu.period}</div>
+
+                  <div className="font-mono-label text-xs sm:text-right shrink-0">
+                    <span className="font-semibold text-[var(--accent)]">{edu.score}</span>
+                    <span className="mx-2 text-[var(--rule)]">·</span>
+                    <span className="text-[var(--ink-muted)]">{edu.period}</span>
                   </div>
                 </div>
               ))}
             </div>
-          </div>
 
-          {/* Certifications */}
-          <div className="lg:col-span-5 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 flex flex-col justify-between">
+            {/* Certifications */}
             <div>
-              <div className="flex items-center gap-2.5 pb-4 mb-6 border-b border-[var(--border)]">
-                <Award className="w-4 h-4 text-[var(--accent)]" aria-hidden="true" />
-                <h3 className="font-mono-spec text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
-                  Certifications
-                </h3>
-              </div>
-
-              <ul className="divide-y divide-[var(--border)]">
+              <h3 className="text-xs font-mono-label font-semibold uppercase tracking-wider text-[var(--ink-muted)] mb-4">
+                Certifications
+              </h3>
+              <ul className="divide-y divide-[var(--rule)] border-t border-b border-[var(--rule)]">
                 {certificationsData.map((cert) => (
-                  <li key={cert.name} className="py-4 first:pt-0 last:pb-0 space-y-1">
-                    <div className="text-sm sm:text-base font-bold text-[var(--text-primary)]">
+                  <li
+                    key={cert.name}
+                    className="py-3.5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1"
+                  >
+                    <span className="text-sm sm:text-base font-medium text-[var(--ink)]">
                       {cert.name}
-                    </div>
-                    <div className="font-mono-spec text-xs text-[var(--accent)]">
+                    </span>
+                    <span className="font-mono-label text-xs text-[var(--accent)] shrink-0">
                       {cert.issuer}
-                    </div>
+                    </span>
                   </li>
                 ))}
               </ul>
             </div>
-
-            <p className="mt-8 pt-4 border-t border-[var(--border)] font-mono-spec text-xs text-[var(--text-muted)]">
-              AI-Assisted Development: Claude · Antigravity
-            </p>
           </div>
         </div>
       </div>
